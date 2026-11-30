@@ -1,0 +1,22 @@
+apiVersion: ee-arch/v1
+kind: ServiceInterface
+metadata:
+  id: adas.motion-status
+  owner: adas
+spec:
+  version: 1.0.0
+  events:
+    - name: MotionStatus
+      typeRef: shared.uint8
+  satisfies:
+    - vehicle.motion-status-requirement
+---
+apiVersion: ee-arch/v1
+kind: Component
+metadata:
+  id: adas.motion-source
+  owner: adas
+spec:
+  provides:
+    - adas.motion-status
+  requires: []
